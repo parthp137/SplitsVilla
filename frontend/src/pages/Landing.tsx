@@ -285,19 +285,48 @@ export default function Landing() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.7 }}
             >
-              <div className="flex -space-x-3">
-                {[1, 2, 3].map((i) => (
+              <div className="flex -space-x-3" aria-hidden="true">
+                {[
+                  {
+                    initials: "AR",
+                    gradient: "from-rose-500 via-pink-500 to-amber-400",
+                    photo: "https://randomuser.me/api/portraits/women/44.jpg",
+                  },
+                  {
+                    initials: "PS",
+                    gradient: "from-indigo-600 via-violet-500 to-fuchsia-500",
+                    photo: "https://randomuser.me/api/portraits/men/32.jpg",
+                  },
+                  {
+                    initials: "KM",
+                    gradient: "from-emerald-500 via-teal-500 to-cyan-500",
+                    photo: "https://randomuser.me/api/portraits/women/68.jpg",
+                  },
+                ].map((avatar, i) => (
                   <motion.div
-                    key={i}
-                    className="h-8 w-8 rounded-full border-2 border-slate-200 bg-gradient-to-br from-slate-600 to-slate-300 shadow-lg sm:h-10 sm:w-10"
+                    key={avatar.initials}
+                    style={{ zIndex: 3 - i }}
+                    className={`relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br ${avatar.gradient} text-[10px] font-bold text-white shadow-md ring-2 ring-white sm:h-11 sm:w-11 sm:text-xs`}
                     animate={{ y: [0, -5, 0] }}
                     transition={{ duration: 2, delay: i * 0.1, repeat: Infinity }}
-                  />
+                  >
+                    {/* Initials stay underneath as a fallback if the photo ever fails */}
+                    <span>{avatar.initials}</span>
+                    <img
+                      src={avatar.photo}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </motion.div>
                 ))}
               </div>
               <div>
                 <div className="font-bold text-slate-950">10,000+ Happy Travelers</div>
-                <div className="text-sm text-slate-700">Already splitting smarter with SplitsVilla ◌</div>
+                <div className="text-sm text-slate-700">Already splitting smarter with SplitsVilla</div>
               </div>
             </motion.div>
           </div>
