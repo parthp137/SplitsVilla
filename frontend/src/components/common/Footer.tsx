@@ -37,7 +37,7 @@ export default function Footer() {
               Splits<span className="text-primary">Villa</span>
             </span>
           </div>
-          <p className="text-xs text-muted-foreground">© 2025 SplitsVilla, Inc. · Privacy · Terms · Sitemap</p>
+          <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} SplitsVilla, Inc. · Privacy · Terms · Sitemap</p>
         </div>
       </div>
     </footer>
