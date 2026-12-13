@@ -22,8 +22,8 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 lg:h-18 lg:px-8">
-        <Link to="/" className="flex items-center gap-3 rounded-2xl px-2 py-1 transition-colors hover:bg-accent/60">
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 lg:h-18 lg:px-8">
+        <Link to="/" className="flex shrink-0 items-center gap-3 rounded-2xl px-2 py-1 transition-colors hover:bg-accent/60">
           <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary text-sm font-black text-primary-foreground shadow-card">
             SV
           </div>
@@ -40,22 +40,22 @@ export default function Navbar() {
 
         <button
           onClick={() => navigate("/search?focus=1")}
-          className="hidden items-center gap-3 rounded-full border border-border/70 bg-card/80 px-5 py-2 text-left shadow-card transition-all hover:border-primary/30 hover:shadow-card-hover md:flex"
+          className="hidden shrink-0 items-center gap-3 rounded-full border border-border/70 bg-card/80 px-5 py-2 text-left shadow-card transition-all hover:border-primary/30 hover:shadow-card-hover md:flex md:w-[264px] lg:w-[304px] xl:w-[328px]"
           aria-label="Search properties"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
             <Search className="h-4 w-4" />
           </span>
           <span className="flex flex-col items-start leading-tight">
-            <span className="text-sm font-semibold text-foreground">Search properties</span>
-            <span className="text-xs text-muted-foreground">Find stays, dates, and guests</span>
+            <span className="whitespace-nowrap text-sm font-semibold text-foreground">Search properties</span>
+            <span className="whitespace-nowrap text-xs text-muted-foreground">Find stays, dates, and guests</span>
           </span>
         </button>
 
-        <div className="flex items-center gap-1 lg:gap-2">
+        <div className="flex shrink-0 items-center gap-1 lg:gap-2">
           <Link
             to="/become-host"
-            className="hidden rounded-full px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent/80 md:block"
+            className="hidden shrink-0 whitespace-nowrap rounded-full px-5 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent/80 md:block"
           >
             Become a Host
           </Link>
@@ -66,7 +66,7 @@ export default function Navbar() {
               <div className="group relative hidden lg:block">
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent/80 group-focus-within:bg-accent/80"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent/80 group-focus-within:bg-accent/80"
                   aria-label="Open dashboard options"
                 >
                   Dashboard
@@ -90,19 +90,19 @@ export default function Navbar() {
               </div>
               <Link
                 to="/dashboard/trips"
-                className="hidden rounded-full px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent/80 lg:block"
+                className="hidden shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent/80 lg:block"
               >
                 Trips
               </Link>
               <Link
                 to="/wishlist"
-                className="hidden rounded-full px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent/80 lg:block"
+                className="hidden shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent/80 lg:block"
               >
                 Wishlist
               </Link>
               <Link
                 to="/bookings"
-                className="hidden rounded-full px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent/80 lg:block"
+                className="hidden shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent/80 lg:block"
               >
                 Bookings
               </Link>
