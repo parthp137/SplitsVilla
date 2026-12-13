@@ -47,7 +47,7 @@ import { SettlementFlowVisualizer } from "@/components/trip/SettlementFlowVisual
 import { ItineraryTimeline } from "@/components/trip/ItineraryTimeline";
 import { TripPresenceBar } from "@/components/trip/TripPresenceBar";
 import { TripActivityFeed } from "@/components/trip/TripActivityFeed";
-import { ItineraryDay, Activity, Property } from "@/types";
+import { ItineraryDay, Activity, Property, VoteSummary } from "@/types";
 
 const tabs = ["Properties", "Expenses", "Itinerary", "AI Budget", "Members", "Bookings"];
 const MONGO_ID_REGEX = /^[a-f\d]{24}$/i;
@@ -142,9 +142,9 @@ export default function TripDetail() {
   }, [savedProperties]);
 
   const voteSummaryMap = useMemo(() => {
-    const map = new Map<string, { up: number; down: number; userVote: "up" | "down" | null }>();
+    const map = new Map<string, VoteSummary>();
     voteSummary.forEach((row) => {
-      map.set(row.propertyId, { up: row.up, down: row.down, userVote: row.userVote });
+      map.set(row.propertyId, { propertyId: row.propertyId, up: row.up, down: row.down, userVote: row.userVote });
     });
     return map;
   }, [voteSummary]);
@@ -217,7 +217,7 @@ export default function TripDetail() {
     return savedPropertyIds
       .map((propertyId) => {
         const property = savedPropertyMap.get(propertyId);
-        const vote = voteSummaryMap.get(propertyId) || { up: 0, down: 0, userVote: null as "up" | "down" | null };
+        const vote = voteSummaryMap.get(propertyId) || { propertyId, up: 0, down: 0, userVote: null as "up" | "down" | null } satisfies VoteSummary;
         return {
           propertyId,
           property,
@@ -889,7 +889,7 @@ export default function TripDetail() {
                 {!isSavedPropertiesLoading && savedPropertyIds.map((propertyId) => {
                   const row = shortlistedRows.find((item) => item.propertyId === propertyId);
                   const p = row?.property;
-                  const voteRow = row?.vote || { up: 0, down: 0, userVote: null };
+                  const voteRow = row?.vote || { propertyId, up: 0, down: 0, userVote: null };
                   const isReservable = row?.isReservable || false;
                   const isReserved = row?.isReserved || false;
 

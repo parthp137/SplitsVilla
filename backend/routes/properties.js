@@ -7,6 +7,7 @@ import Booking from "../models/Booking.js";
 import User from "../models/User.js";
 import { authMiddleware, optionalAuth } from "../middleware/auth.js";
 import { asyncHandler } from "../middleware/asyncHandler.js";
+import { validateRequest } from "../middleware/validate.js";
 
 const router = express.Router();
 
@@ -168,13 +169,21 @@ router.get("/wishlist", authMiddleware, asyncHandler(async (req, res) => {
 
 router.post("/wishlist/add", authMiddleware, asyncHandler(async (req, res) => {
   const { propertyId } = req.body;
+  if (!propertyId || !mongoose.isValidObjectId(propertyId)) {
+    return res.status(400).json({ message: "Valid propertyId is required" });
+  }
   const user = await User.findByIdAndUpdate(req.userId, { $addToSet: { wishlist: propertyId } }, { new: true });
+  if (!user) return res.status(404).json({ message: "User not found" });
   res.json(user);
 }));
 
 router.post("/wishlist/remove", authMiddleware, asyncHandler(async (req, res) => {
   const { propertyId } = req.body;
+  if (!propertyId || !mongoose.isValidObjectId(propertyId)) {
+    return res.status(400).json({ message: "Valid propertyId is required" });
+  }
   const user = await User.findByIdAndUpdate(req.userId, { $pull: { wishlist: propertyId } }, { new: true });
+  if (!user) return res.status(404).json({ message: "User not found" });
   res.json(user);
 }));
 
@@ -300,6 +309,7 @@ router.post(
     body("rating").isFloat({ min: 1, max: 5 }),
     body("comment").optional().isString(),
   ],
+  validateRequest,
   asyncHandler(async (req, res) => {
     const { bookingId, rating, comment, categories } = req.body;
 
@@ -312,6 +322,10 @@ router.post(
 
     if (String(booking.propertyId) !== String(req.params.id)) {
       return res.status(400).json({ message: "Booking does not belong to this property" });
+    }
+
+    if (booking.status === "cancelled") {
+      return res.status(400).json({ message: "Cancelled bookings cannot be reviewed" });
     }
 
     const existingReview = await Review.findOne({ bookingId, guestId: req.userId });

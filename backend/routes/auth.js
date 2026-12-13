@@ -146,6 +146,9 @@ router.post(
   authMiddleware,
   asyncHandler(async (req, res) => {
     const { currentPassword, newPassword } = req.body;
+    if (typeof currentPassword !== "string" || !currentPassword) {
+      return res.status(400).json({ message: "Current password is required" });
+    }
     if (!newPassword || typeof newPassword !== "string" || newPassword.length < 6) {
       return res.status(400).json({ message: "New password must be at least 6 characters long" });
     }

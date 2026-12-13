@@ -107,7 +107,12 @@ router.get("/:id/trip-preview", authMiddleware, asyncHandler(async (req, res) =>
 }));
 
 router.patch("/:id", authMiddleware, asyncHandler(async (req, res) => {
-  const notif = await Notification.findByIdAndUpdate(req.params.id, { isRead: true }, { new: true });
+  const notif = await Notification.findOneAndUpdate(
+    { _id: req.params.id, userId: req.userId },
+    { isRead: true },
+    { new: true }
+  );
+  if (!notif) return res.status(404).json({ message: "Notification not found" });
   res.json(notif);
 }));
 

@@ -23,7 +23,7 @@ describe("UI Components Snapshot", () => {
 
     it("renders secondary button variant", () => {
       const { container } = render(
-        <Button variant="secondary" size="md">
+        <Button variant="secondary" size="default">
           Secondary Action
         </Button>
       );

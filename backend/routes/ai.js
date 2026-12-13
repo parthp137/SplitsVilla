@@ -7,7 +7,19 @@ router.post(
   "/estimate",
   asyncHandler(async (req, res) => {
     const { destination, nights, groupSize, budgetPerPerson } = req.body;
-    const estimate = budgetPerPerson * nights * groupSize;
+    const nightsNum = Number(nights);
+    const groupSizeNum = Number(groupSize);
+    const budgetNum = Number(budgetPerPerson);
+    if (
+      ![nightsNum, groupSizeNum, budgetNum].every((n) => Number.isFinite(n) && n > 0)
+    ) {
+      return res
+        .status(400)
+        .json({ message: "nights, groupSize and budgetPerPerson must be positive numbers" });
+    }
+    const destinationLabel =
+      typeof destination === "string" && destination.trim() ? destination.trim() : "your destination";
+    const estimate = budgetNum * nightsNum * groupSizeNum;
 
     res.json({
       estimate,
@@ -18,7 +30,7 @@ router.post(
         transport: estimate * 0.1,
       },
       tips: [
-        `Book accommodation in advance for ${destination}`,
+        `Book accommodation in advance for ${destinationLabel}`,
         "Consider group discounts for activities",
         "Set daily budget limits to avoid overspending",
       ],

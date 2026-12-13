@@ -176,7 +176,7 @@ export default function Notifications() {
             variant="outline"
             size="sm"
             onClick={handleMarkAllRead}
-            disabled={markAllRead.isPending || error}
+            disabled={markAllRead.isPending || !!error}
             className="self-start sm:self-auto"
           >
             <CheckCircle2 className="mr-1.5 h-3.5 w-3.5" />

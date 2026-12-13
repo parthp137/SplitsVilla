@@ -45,6 +45,11 @@ describe("ErrorBoundary Snapshot", () => {
           <ErrorThrowingComponent />
         </ErrorBoundary>
       );
+      // Stack traces embed absolute Windows paths (drive-letter case differs
+      // per machine) — normalize them so the snapshot is portable.
+      container.querySelectorAll("pre").forEach((el) => {
+        el.textContent = (el.textContent ?? "").replace(/[A-Za-z]:\\[^\s"')]+/g, "[abs-path]");
+      });
       expect(container).toMatchSnapshot();
     } finally {
       process.env.NODE_ENV = originalEnv;

@@ -96,16 +96,16 @@ exports[`ErrorBoundary Snapshot > displays error details in development 1`] = `
             class="mt-2 overflow-auto bg-black/20 p-2 rounded"
           >
             Error: Test error
-    at ErrorThrowingComponent (D:\\SplitsVilla\\frontend\\src\\test\\error-boundary-snapshot.test.tsx:7:9)
-    at renderWithHooks (D:\\SplitsVilla\\frontend\\node_modules\\react-dom\\cjs\\react-dom.development.js:15486:18)
-    at mountIndeterminateComponent (D:\\SplitsVilla\\frontend\\node_modules\\react-dom\\cjs\\react-dom.development.js:20103:13)
-    at beginWork (D:\\SplitsVilla\\frontend\\node_modules\\react-dom\\cjs\\react-dom.development.js:21626:16)
-    at beginWork$1 (D:\\SplitsVilla\\frontend\\node_modules\\react-dom\\cjs\\react-dom.development.js:27465:14)
-    at performUnitOfWork (D:\\SplitsVilla\\frontend\\node_modules\\react-dom\\cjs\\react-dom.development.js:26599:12)
-    at workLoopSync (D:\\SplitsVilla\\frontend\\node_modules\\react-dom\\cjs\\react-dom.development.js:26505:5)
-    at renderRootSync (D:\\SplitsVilla\\frontend\\node_modules\\react-dom\\cjs\\react-dom.development.js:26473:7)
-    at recoverFromConcurrentError (D:\\SplitsVilla\\frontend\\node_modules\\react-dom\\cjs\\react-dom.development.js:25889:20)
-    at performConcurrentWorkOnRoot (D:\\SplitsVilla\\frontend\\node_modules\\react-dom\\cjs\\react-dom.development.js:25789:22)
+    at ErrorThrowingComponent ([abs-path])
+    at renderWithHooks ([abs-path])
+    at mountIndeterminateComponent ([abs-path])
+    at beginWork ([abs-path])
+    at beginWork$1 ([abs-path])
+    at performUnitOfWork ([abs-path])
+    at workLoopSync ([abs-path])
+    at renderRootSync ([abs-path])
+    at recoverFromConcurrentError ([abs-path])
+    at performConcurrentWorkOnRoot ([abs-path])
           </pre>
         </details>
       </div>

@@ -1,4 +1,4 @@
-import { motion, AnimationControls } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import React, { useEffect, useRef } from "react";
 
 /* ============= SCROLLYTELLING ============= */
@@ -500,7 +500,7 @@ export function StaggeredListAnimation({
   renderItem?: (item: any) => React.ReactNode;
   children?: React.ReactNode;
 }) {
-  const container = {
+  const container: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -510,7 +510,7 @@ export function StaggeredListAnimation({
     },
   };
 
-  const item = {
+  const item: Variants = {
     hidden: { opacity: 0, x: -20 },
     visible: {
       opacity: 1,

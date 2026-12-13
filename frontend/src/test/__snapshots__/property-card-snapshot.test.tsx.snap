@@ -126,7 +126,9 @@ exports[`PropertyCard Snapshot > renders correctly with default props 1`] = `
       <p
         class="text-sm text-muted-foreground"
       >
+        Goa
         , 
+        India
       </p>
       <div
         class="flex items-baseline gap-1.5"
@@ -273,7 +275,9 @@ exports[`PropertyCard Snapshot > renders low-rating property 1`] = `
       <p
         class="text-sm text-muted-foreground"
       >
+        Goa
         , 
+        India
       </p>
       <div
         class="flex items-baseline gap-1.5"
@@ -420,7 +424,9 @@ exports[`PropertyCard Snapshot > renders premium property with high rating and r
       <p
         class="text-sm text-muted-foreground"
       >
+        Goa
         , 
+        India
       </p>
       <div
         class="flex items-baseline gap-1.5"
@@ -567,7 +573,9 @@ exports[`PropertyCard Snapshot > renders with callback props 1`] = `
       <p
         class="text-sm text-muted-foreground"
       >
+        Goa
         , 
+        India
       </p>
       <div
         class="flex items-baseline gap-1.5"
@@ -750,7 +758,9 @@ exports[`PropertyCard Snapshot > renders with group size and per-person pricing 
       <p
         class="text-sm text-muted-foreground"
       >
+        Goa
         , 
+        India
       </p>
       <div
         class="flex items-baseline gap-1.5"
@@ -903,7 +913,9 @@ exports[`PropertyCard Snapshot > renders with wishlisted state 1`] = `
       <p
         class="text-sm text-muted-foreground"
       >
+        Goa
         , 
+        India
       </p>
       <div
         class="flex items-baseline gap-1.5"

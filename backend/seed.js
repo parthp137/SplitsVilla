@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import crypto from "crypto";
+import { pathToFileURL } from "url";
 import User from "./models/User.js";
 import Property from "./models/Property.js";
 
@@ -170,4 +171,11 @@ const seedDatabase = async () => {
   }
 };
 
-seedDatabase();
+// Only run when executed directly (`npm run seed`), not when imported elsewhere.
+const isMainModule =
+  process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMainModule) {
+  seedDatabase();
+}
+
+export { seedDatabase };

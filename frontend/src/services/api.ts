@@ -68,20 +68,21 @@ class ApiClient {
   }
 
   private transformResponse<T>(data: any): T {
-    if (!data) return data;
-    if (typeof data !== 'object') return data;
-    
-    // Convert MongoDB _id to id
+    // Convert MongoDB _id to id recursively so populated nested documents
+    // (e.g. booking.propertyId, trip.createdBy) also expose `id`.
     if (Array.isArray(data)) {
       return data.map(item => this.transformResponse(item)) as T;
     }
-    
-    const transformed = { ...data };
-    if (transformed._id && !transformed.id) {
-      transformed.id = transformed._id;
-      delete transformed._id;
+    if (!data || typeof data !== 'object') return data;
+
+    const transformed: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(data)) {
+      if (key === "_id") continue;
+      transformed[key] = this.transformResponse(value);
     }
-    
+    if (data._id && !("id" in transformed)) {
+      transformed.id = data._id;
+    }
     return transformed as T;
   }
 

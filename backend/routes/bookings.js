@@ -5,6 +5,7 @@ import Property from "../models/Property.js";
 import Trip from "../models/Trip.js";
 import { authMiddleware } from "../middleware/auth.js";
 import { asyncHandler } from "../middleware/asyncHandler.js";
+import { validateRequest } from "../middleware/validate.js";
 
 const router = express.Router();
 
@@ -12,6 +13,7 @@ router.post(
   "/",
   authMiddleware,
   [body("propertyId").notEmpty(), body("checkIn").isDate(), body("checkOut").isDate()],
+  validateRequest,
   asyncHandler(async (req, res) => {
     const { propertyId, checkIn, checkOut, guests, tripId } = req.body;
     const checkInDate = new Date(checkIn);
@@ -21,6 +23,30 @@ router.post(
 
     if (!property || !property.isActive) {
       return res.status(404).json({ message: "Property not found" });
+    }
+
+    if (!Number.isFinite(nights) || nights < 1) {
+      return res.status(400).json({ message: "checkOut must be after checkIn" });
+    }
+
+    const guestsNum = guests === undefined ? undefined : Number(guests);
+    if (
+      guestsNum !== undefined &&
+      (!Number.isInteger(guestsNum) || guestsNum < 1 || guestsNum > property.maxGuests)
+    ) {
+      return res
+        .status(400)
+        .json({ message: `Guests must be between 1 and ${property.maxGuests} for this property` });
+    }
+
+    const overlappingBooking = await Booking.findOne({
+      propertyId: property._id,
+      status: { $in: ["pending", "confirmed"] },
+      checkIn: { $lt: checkOutDate },
+      checkOut: { $gt: checkInDate },
+    });
+    if (overlappingBooking) {
+      return res.status(409).json({ message: "Property is already booked for the selected dates" });
     }
 
     if (tripId) {
@@ -47,7 +73,7 @@ router.post(
       checkIn: checkInDate,
       checkOut: checkOutDate,
       nights,
-      guests,
+      guests: guestsNum,
       totalPrice,
       pricePerNight: property.pricePerNight,
       status: "confirmed",

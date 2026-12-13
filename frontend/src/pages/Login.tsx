@@ -7,7 +7,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { LoginSchema } from "@/lib/validationSchemas";
+import { LoginSchema, type LoginFormData } from "@/lib/validationSchemas";
 
 export default function Login() {
   const { login } = useAuth();
@@ -17,12 +17,12 @@ export default function Login() {
   const [showPw, setShowPw] = useState(false);
   const redirectTo = (location.state as { redirectTo?: string } | null)?.redirectTo;
   
-  const { register, handleSubmit, formState: { errors, isSubmitting }, watch } = useForm({
+  const { register, handleSubmit, formState: { errors, isSubmitting }, watch } = useForm<LoginFormData>({
     resolver: zodResolver(LoginSchema),
     mode: "onBlur"
   });
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (data: LoginFormData) => {
     try {
       console.log("🔐 Logging in with:", data.email);
       await login(data.email, data.password);

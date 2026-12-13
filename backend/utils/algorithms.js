@@ -17,10 +17,24 @@ export const settleExpenses = (expenses, members) => {
   const balances = {};
   members.forEach((m) => (balances[m] = 0));
 
+  const ensureBalance = (id) => {
+    if (!(id in balances)) balances[String(id)] = 0;
+    return String(id);
+  };
+
   expenses.forEach((e) => {
-    const perPerson = e.amount / e.splitAmong.length;
-    balances[e.paidBy] += e.amount;
-    e.splitAmong.forEach((m) => (balances[m] -= perPerson));
+    const amount = Number(e.amount);
+    if (!Number.isFinite(amount) || amount <= 0) return;
+    const splitAmong = Array.isArray(e.splitAmong) ? e.splitAmong : [];
+    if (!splitAmong.length) return;
+
+    const paidById = ensureBalance(e.paidBy);
+    balances[paidById] += amount;
+
+    const perPerson = amount / splitAmong.length;
+    splitAmong.forEach((m) => {
+      balances[ensureBalance(m)] -= perPerson;
+    });
   });
 
   const settlements = [];

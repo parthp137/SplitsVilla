@@ -101,11 +101,26 @@ export default function MapView({
         // Add zoom control to top-right
         L.control.zoom({ position: "topright" }).addTo(mapRef.current);
 
-        // CartoDB Voyager or OSM Tile layer
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-          attribution: '&copy; <a href="https://carto.com/">CARTO</a>',
+        // OpenStreetMap tiles (no API key or quota). If they fail repeatedly
+        // (blocked network, rate limiting), fall back to CARTO Voyager.
+        const osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
           maxZoom: 19,
         }).addTo(mapRef.current);
+
+        let tileErrorCount = 0;
+        osmLayer.on("tileerror", () => {
+          tileErrorCount += 1;
+          if (tileErrorCount === 3 && mapRef.current) {
+            const map = mapRef.current;
+            map.removeLayer(osmLayer);
+            L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+              attribution:
+                '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+              maxZoom: 19,
+            }).addTo(map);
+          }
+        });
 
         const MarkerClusterConstructor = (L as any).MarkerClusterGroup || (L as any).markerClusterGroup;
         if (typeof MarkerClusterConstructor === "function") {
@@ -153,6 +168,22 @@ export default function MapView({
       }
     }
   }, [onBoundsChange]);
+
+  // Leaflet measures the container once at init. If the map mounts inside a
+  // hidden (below lg) or still-animating panel, that size is 0/wrong and the
+  // map renders grey with no tiles. Re-measure whenever the size changes.
+  useEffect(() => {
+    const container = document.getElementById("map");
+    if (!container) return;
+
+    const resizeObserver = new ResizeObserver(() => {
+      mapRef.current?.invalidateSize();
+    });
+    resizeObserver.observe(container);
+    requestAnimationFrame(() => mapRef.current?.invalidateSize());
+
+    return () => resizeObserver.disconnect();
+  }, []);
 
   // Sync popup or icon highlight when hoveredId / selectedId changes
   useEffect(() => {

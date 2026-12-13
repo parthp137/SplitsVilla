@@ -454,40 +454,92 @@ router.delete(
   })
 );
 
+const loadTripForMember = async (tripId, userId, res) => {
+  const trip = await Trip.findById(tripId);
+  if (!trip) {
+    res.status(404).json({ message: "Trip not found" });
+    return null;
+  }
+  const isMember = trip.members.some((member) => getEntityId(member.userId) === String(userId));
+  if (!isMember) {
+    res.status(403).json({ message: "You must be a trip member to access expenses" });
+    return null;
+  }
+  return trip;
+};
+
 router.post(
   "/:tripId/expenses",
   authMiddleware,
   asyncHandler(async (req, res) => {
+    const trip = await loadTripForMember(req.params.tripId, req.userId, res);
+    if (!trip) return;
+
     const { description, amount, category, currency, paidBy, splitWith, receipt } = req.body;
+    const amountNum = Number(amount);
+    if (!Number.isFinite(amountNum) || amountNum <= 0) {
+      return res.status(400).json({ message: "Expense amount must be a positive number" });
+    }
+    if (typeof description !== "string" || !description.trim()) {
+      return res.status(400).json({ message: "Expense description is required" });
+    }
+
+    const memberIds = trip.members.map((member) => getEntityId(member.userId)).filter(Boolean);
+    const payerId = paidBy ? String(paidBy) : String(req.userId);
+    if (!memberIds.includes(payerId)) {
+      return res.status(400).json({ message: "paidBy must be a trip member" });
+    }
+
+    let splitIds = memberIds;
+    if (Array.isArray(splitWith) && splitWith.length > 0) {
+      splitIds = splitWith.map((id) => String(id)).filter((id) => memberIds.includes(id));
+      if (!splitIds.length) {
+        return res.status(400).json({ message: "splitWith must include at least one trip member" });
+      }
+    }
+
+    const payer = await User.findById(payerId).select("name");
+    const payerMember = trip.members.find((member) => getEntityId(member.userId) === payerId);
+
     const expense = new Expense({
-      tripId: req.params.tripId,
-      description,
-      amount,
-      category,
-      currency,
-      paidBy,
-      paidByName: (await User.findById(paidBy)).name,
-      splitAmong: splitWith,
+      tripId: trip._id,
+      description: description.trim(),
+      amount: amountNum,
+      category: category || "other",
+      currency: typeof currency === "string" && currency ? currency : trip.currency || "INR",
+      paidBy: payerId,
+      paidByName: payer?.name || payerMember?.name || "Member",
+      splitAmong: splitIds,
       receipt,
     });
 
     await expense.save();
-    await Trip.findByIdAndUpdate(req.params.tripId, { $inc: { totalExpenses: amount } });
+    await Trip.findByIdAndUpdate(trip._id, { $inc: { totalExpenses: amountNum } });
     res.status(201).json(expense);
   })
 );
 
-router.get("/:tripId/expenses", asyncHandler(async (req, res) => {
-  const expenses = await Expense.find({ tripId: req.params.tripId });
-  res.json(expenses);
-}));
+router.get(
+  "/:tripId/expenses",
+  authMiddleware,
+  asyncHandler(async (req, res) => {
+    const trip = await loadTripForMember(req.params.tripId, req.userId, res);
+    if (!trip) return;
+
+    const expenses = await Expense.find({ tripId: trip._id });
+    res.json(expenses);
+  })
+);
 
 router.post(
   "/:tripId/expenses/settle",
+  authMiddleware,
   asyncHandler(async (req, res) => {
-    const trip = await Trip.findById(req.params.tripId);
-    const expenses = await Expense.find({ tripId: req.params.tripId });
-    const memberIds = trip.members.map((m) => m.userId.toString());
+    const trip = await loadTripForMember(req.params.tripId, req.userId, res);
+    if (!trip) return;
+
+    const expenses = await Expense.find({ tripId: trip._id });
+    const memberIds = trip.members.map((m) => getEntityId(m.userId)).filter(Boolean);
     const settlements = settleExpenses(expenses, memberIds);
     res.json({ settlements });
   })

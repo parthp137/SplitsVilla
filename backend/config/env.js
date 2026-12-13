@@ -71,7 +71,7 @@ export const config = {
   JWT_SECRET: effectiveJwtSecret,
   CLIENT_URL: normalizeOrigin(effectiveClientUrl),
   CLIENT_URLS: effectiveClientUrls,
-  CLIENT_URLS_ARRAY: [...new Set(clientUrlsArray)],
+  CLIENT_URLS_ARRAY: [...new Set([...clientUrlsArray, normalizeOrigin(effectiveClientUrl)])].filter(Boolean),
   EMAIL_USER: process.env.EMAIL_USER || "",
   EMAIL_PASSWORD: process.env.EMAIL_PASSWORD || "",
   ALLOW_SEED: process.env.ALLOW_SEED === "true",

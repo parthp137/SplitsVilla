@@ -134,7 +134,7 @@ export function useTripInvites(tripId: string | undefined) {
     queryKey: ["trip-invites", tripId],
     queryFn: () => (tripId ? api.getTripInvites(tripId) : []),
     enabled: !!tripId,
-    refetchInterval: 5000,
+    refetchInterval: 30000,
     refetchOnWindowFocus: true,
   });
 }

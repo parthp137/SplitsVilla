@@ -11,18 +11,24 @@ const mockProperty: Property = {
   description: "A stunning villa with ocean views",
   pricePerNight: 15000,
   type: "villa",
-  location: "Goa, India",
+  location: { address: "Baga Beach Road", city: "Goa", country: "India", lat: 15.555, lng: 73.751 },
   images: [
     "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500",
     "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=500",
   ],
   amenities: ["WiFi", "Pool", "Kitchen", "Gym"],
   maxGuests: 8,
+  bedrooms: 3,
+  bathrooms: 2,
+  beds: 4,
+  rules: { checkInTime: "14:00", checkOutTime: "11:00", smokingAllowed: false, petsAllowed: true, partiesAllowed: false },
   rating: 4.8,
-  reviews: 42,
+  reviewCount: 42,
   hostId: "host-1",
+  hostName: "Host One",
+  isFeatured: false,
+  isActive: true,
   createdAt: new Date("2024-01-01").toISOString(),
-  updatedAt: new Date("2024-01-15").toISOString(),
 };
 
 describe("PropertyCard Snapshot", () => {
@@ -75,7 +81,7 @@ describe("PropertyCard Snapshot", () => {
     const lowRatedProperty: Property = {
       ...mockProperty,
       rating: 3.2,
-      reviews: 5,
+      reviewCount: 5,
     };
     const { container } = render(
       <BrowserRouter>
@@ -91,7 +97,7 @@ describe("PropertyCard Snapshot", () => {
       title: "Luxury 5-Star Resort",
       pricePerNight: 50000,
       rating: 4.9,
-      reviews: 287,
+      reviewCount: 287,
     };
     const { container } = render(
       <BrowserRouter>
